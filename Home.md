@@ -8,7 +8,7 @@ _We're currently transferring the MongoMVCC library to GitHub. More information 
 
 ## About
 
-1. [[Why should I use MongoMVCC?]] (compared to other products)
+1. [[Why should I use MongoMVCC?]]
 
 ## Getting started
 
