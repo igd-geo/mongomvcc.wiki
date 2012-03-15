@@ -1,4 +1,4 @@
-Using MongoMVCC is quite easy. If you're already familiar with [MongoDB](http://www.mongodb.org) and [Git](http://git-scm.com) learning MongoMVCC should be piece of cake. First of all, you have to [[install MongoMVCC|Installing-MongoMVCC]] and include it into your classpath. After that, please follow the steps given below.
+Using MongoMVCC is quite easy. If you're already familiar with [MongoDB](http://www.mongodb.org) and [Git](http://git-scm.com) learning MongoMVCC should be piece of cake. First of all, you have to [[install MongoMVCC|Installing-MongoMVCC]] and include it in your classpath. After that, please follow the steps given below.
 
 The project repository also contains the [complete source code](https://github.com/igd-geo/mongomvcc/blob/master/examples/five-minutes-tutorial/src/main/java/de/fhg/igd/mongomvcc/fiveminutes/FiveMinutes.java) of this tutorial.
 
@@ -30,7 +30,7 @@ MongoMVCC stores database documents in collections, just like MongoDB does. We c
 VCollection persons = master.getCollection("persons");
 ```
 
-The `getCollection()` method automatically creates the collection in the branch if it does not exist yet. We can now create a document and insert it into the collection:
+The `getCollection()` method automatically creates the collection if it does not exist yet. We can now create a document and insert it into the collection:
 
 ```java
 Map<String, Object> elvis = factory.createDocument();
@@ -47,15 +47,23 @@ Let's just add another document:
 persons.insert(factory.createDocument("name", "Peter"));
 ```
 
-As you can see, this document lacks the attribute `age` which has been used in the first one. MongoMVCC does not enforce a special schema. You can put any document you like into the collection.
+Compared to the first document inserted, this document lacks the attribute `age`. MongoMVCC does not enforce a special schema. You can put literally any document you like into the collection.
 
 ## 3. Commit index to the database
+
+Up to now, we worked completely isolated. No other thread/process is able to see the documents we inserted--even if it checked out the same branch as we did. MongoMVCC already inserted the documents into the database but did not update its internal index yet. We hence have to commit the index to the database:
 
 ```java
 long firstCid = master.commit();
 ```
 
+If another thread or process now connects to the database and checks out the `master` branch it will be able to see the documents we inserted.
+
+_Tip_: You can use the index to simulate transactions like they are known from relational databases. Committing the index to the database is just like committing a transaction. If you would like to do a rollback, just don't commit the index.
+
 ## 4. Read documents from the database
+
+Let's now check if all objects really have been added to the collection_
 
 ```java
 VCursor c = persons.find();
@@ -68,12 +76,23 @@ for (Map<String, Object> person : c) {
 }
 ```
 
+This snippet will print out the following:
+
+```
+Person { name: Elvis, age: 3 }
+Person { name: Peter }
+```
+
+It seems that everything worked as expected. We can also use the `findOne` method to retrieve a single document:
+
 ```java
 Map<String, Object> elvis2 = persons.findOne(factory.createDocument("name", "Elvis"));
 if (elvis2 != null) {
   System.out.println("Elvis lives!");
 }
 ```
+
+This code will indeed print out: `Elvis lives!`
 
 ## 5. Make another commit
 
