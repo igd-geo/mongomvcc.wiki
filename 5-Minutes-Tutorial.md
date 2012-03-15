@@ -4,33 +4,50 @@ The project repository also contains the [complete source code](https://github.c
 
 ## 1. Connect to a database
 
+Let's start with creating a new database. The following example uses the `MongoDBVFactory` to do that:
+
 ```java
 VFactory factory = new MongoDBVFactory();
 VDatabase db = factory.createDatabase();
 db.connect("mongomvcc-five-minutes-tutorial");
 ```
 
-Checkout the "master" branch
+The `connect()` method automatically creates the database if it does not exist yet.
+
+Now we have to checkout a branch to work with. The main branch which exists in all databases managed by MongoMVCC is called `master`:
 
 ```java
 VBranch master = db.checkout(VConstants.MASTER);
 ```
 
+An application can of course checkout different branches at the same time. This is how MongoMVCC implements concurrent access. Each branch can be seen as a snapshot of the database at the time it has been checked out.
+
 ## 2. Put something into the index
+
+MongoMVCC stores database documents in collections, just like MongoDB does. We can access collections through the branch we just checked out:
 
 ```java
 VCollection persons = master.getCollection("persons");
+```
+
+The `getCollection()` method automatically creates the collection in the branch if it does not exist yet. We can now create a document and insert it into the collection:
+
+```java
 Map<String, Object> elvis = factory.createDocument();
 elvis.put("name", "Elvis");
 elvis.put("age", 3);
 persons.insert(elvis);
 ```
 
-insert another person
+Each database document implements the `Map<String, Object>` interface. The `createDocument` method is a shortcut for creating such objects in an optimized way. Although MongoMVCC can handle any implementation of `Map<String, Object>` you should try to use the factory whenever possible. Internally `MongoDBVFactory` creates `DBObject` instances which also implement this interface but can be passed directly to the MongoDB Java driver.
+
+Let's just add another document:
 
 ```java
 persons.insert(factory.createDocument("name", "Peter"));
 ```
+
+As you can see, this document lacks the attribute `age` which has been used in the first one. MongoMVCC does not enforce a special schema. You can put any document you like into the collection.
 
 ## 3. Commit index to the database
 
