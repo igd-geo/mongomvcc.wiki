@@ -1,0 +1,1 @@
+TODO explain terms such as _Commit_, _Index_, _Tree_, ... and related techniques.
