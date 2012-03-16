@@ -22,7 +22,7 @@ VBranch master = db.checkout(VConstants.MASTER);
 
 An application can of course checkout different branches at the same time. This is how MongoMVCC implements concurrent access. Each branch can be seen as a snapshot of the database at the time it has been checked out.
 
-## 2. Put something into the index
+## 2. Put something into the database
 
 MongoMVCC stores database documents in collections, just like MongoDB does. We can access collections through the branch we just checked out:
 
@@ -49,7 +49,7 @@ persons.insert(factory.createDocument("name", "Peter"));
 
 Compared to the first document, this one lacks the attribute `age`. MongoMVCC does not enforce a special schema. You can put literally any document you like into the collection.
 
-## 3. Commit index to the database
+## 3. Commit changes to the database
 
 Up to now, we worked completely isolated. No other thread/process was able to see the documents we inserted--even if it checked out the same branch as we did. MongoMVCC already inserted the documents into the database but still hides them from other threads/processes. In order to make them visible, we will have to create a commit:
 
@@ -59,7 +59,7 @@ long firstCid = master.commit();
 
 If another thread or process now connects to the database and checks out the `master` branch it will be able to see the documents we inserted.
 
-_Tip_: You can use the index to simulate transactions like they are known from relational databases. Committing the index to the database is just like committing a transaction. If you would like to do a rollback, just don't commit the index.
+_Tip_: You can use MongoMVCC to simulate transactions like they are known from relational databases. Committing changes to the database is just like committing a transaction. If you would like to do a rollback, just don't commit.
 
 ## 4. Read documents from the database
 
