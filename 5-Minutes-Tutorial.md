@@ -124,7 +124,7 @@ There are 3 persons
 Elvis is now 4 years old
 ```
 
-In step 3 we saved the first commit's ID (CID) in the variable `firstCid`. We can now use that ID you check out a previous version of the database:
+In step 3 we saved the first commit's ID (CID) in the variable `firstCid`. We can now use that ID to check out a previous version of the database:
 
 ```java
 VBranch oldMaster = db.checkout(String.valueOf(firstCid));
