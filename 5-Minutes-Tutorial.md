@@ -127,7 +127,7 @@ Elvis is now 4 years old
 In step 3 we saved the first commit's ID (CID) in the variable `firstCid`. We can now use that ID to check out a previous version of the database:
 
 ```java
-VBranch oldMaster = db.checkout(String.valueOf(firstCid));
+VBranch oldMaster = db.checkout(firstCid);
 VCollection oldPersons = oldMaster.getCollection("persons");
 System.out.println("Previously, there were only " + oldPersons.find().size() + " persons");
 Map<String, Object> oldElvis = oldPersons.findOne(factory.createDocument("name", "Elvis"));
