@@ -16,7 +16,9 @@ In order to uniquely identify objects in the database, MongoMVCC automatically a
 
 ## Commit
 
-TODO also include _CID_
+You may add as many documents to the database as you like, but they are not visible until you also make a commit. A commit is a single document which points to all documents added/changed since the last commit. As long as this document does not exist, MongoMVCC will skip all unreferenced documents. This is how full isolation is implemented.
+
+Each commit has a special identifier, the so-called *CID*. The CID can be used to uniquely identify the commit in the current branch or in the database's history. CIDs are assigned in a strictly ascending order.
 
 ## Tree
 
