@@ -13,4 +13,6 @@ Here are the five top reasons why you should use MongoMVCC:
 
 ## Why not plain old MongoDB?
 
+MongoDB is by no doubt one of the most elaborate NoSQL databases. Nonetheless, it is also very simple. There's nothing such as versioning nor does it implement the ACID paradigm. Of course this is also one of the reasons why MongoDB is so fast. Usually, you can only implement these features with locks which would make the DBMS a lot slower.
 
+However, MongoMVCC works completely without locks. It is almost as fast as plain old MongoDB, but also offers features such as consistency and full isolation (known from ACID). Moreover it allows accessing the full history of your data. It does this by mimicking a distributed version control system. Documents added to the database will only be visible after you made a commit. Committing to the database is of course an atomic operation--i.e. only one more document will be added.
