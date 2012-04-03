@@ -1,5 +1,3 @@
-[[Home]]
-
 ### About
 
 - [[Why should I use MongoMVCC?]]
