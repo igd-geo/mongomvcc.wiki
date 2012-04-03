@@ -21,4 +21,11 @@ However, MongoMVCC works completely without locks. It is almost as fast as plain
 
 ## Why not CouchDB?
 
+You may have heard that [CouchDB](http://couchdb.apache.org/) also implements the MVCC paradigm and you might ask yourself what's so special about MongoMVCC. Here are some answers:
+
+1. MongoMVCC uses MongoDB underneath. Please read the [MongoDB vs. CouchDB comparison](http://www.mongodb.org/display/DOCS/Comparing+Mongo+DB+and+Couch+DB) for more information about the advantages/disadvantages of these two DBMS.
+2. In our opinion, one of the most important reasons why someone might want to use MongoDB instead of CouchDB is that it allows ad-hoc queries. MongoMVCC also allows that.
+3. In CouchDB multiversion concurrency control (MVCC) is an implementation detail which is not directly visible to the user. In MongoMVCC the MVCC paradigm is one of the core concepts. This enables you to access the complete history of your data.
+4. Since MongoMVCC implements the principles of a distributed version control system, it introduces features such as branching which are not available in CouchDB.
+
 ## Reasons for not using MongoMVCC
