@@ -49,6 +49,7 @@ persons.insert(factory.createDocument("name", "Peter"));
 
 Compared to the first document, this one lacks the attribute `age`. MongoMVCC does not enforce a special schema. You can put literally any document you like into the collection.
 
+
 ## 3. Commit changes to the database
 
 Up to now, we worked completely isolated. No other thread/process was able to see the documents we inserted--even if it checked out the same branch as we did. MongoMVCC already inserted the documents into the database but still hides them from other threads/processes. In order to make them visible, we will have to create a commit:
@@ -78,7 +79,7 @@ for (Map<String, Object> person : c) {
 
 This snippet will print out the following:
 
-```txt
+```
 Person { name: Elvis, age: 3 }
 Person { name: Peter }
 ```
@@ -93,6 +94,7 @@ if (elvis2 != null) {
 ```
 
 This code will indeed print out: `Elvis lives!`
+
 
 ## 5. Make another commit
 
@@ -119,7 +121,7 @@ System.out.println("Elvis is now " + elvis3.get("age") + " years old");
 
 This snippet will print out the following:
 
-```txt
+```
 There are 3 persons
 Elvis is now 4 years old
 ```
@@ -136,7 +138,7 @@ System.out.println("Last year, Elvis was " + oldElvis.get("age") + " years old")
 
 The old version of the database did not contain `Max` and `Elvis` was still 3 years old. So, this code will print out the following:
 
-```txt
+```
 Previously, there were 2 persons
 Last year, Elvis was 3 years old
 ```
