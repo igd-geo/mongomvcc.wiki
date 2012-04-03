@@ -1,6 +1,7 @@
 ### About
 
 - [[Why should I use MongoMVCC?]]
+- [[FAQ]]
 
 ### Getting started
 
@@ -11,3 +12,4 @@
 ### Contributing
 
 - [[Building MongoMVCC from source]]
+- [[Roadmap/ideas for contributing]]

@@ -9,6 +9,7 @@ _We're currently transferring the MongoMVCC library to GitHub. More information 
 ## About
 
 1. [[Why should I use MongoMVCC?]]
+2. [[FAQ]]
 
 ## Getting started
 
@@ -19,3 +20,4 @@ _We're currently transferring the MongoMVCC library to GitHub. More information 
 ## Contributing
 
 1. [[Building MongoMVCC from source]]
+2. [[Roadmap/ideas for contributing]]
