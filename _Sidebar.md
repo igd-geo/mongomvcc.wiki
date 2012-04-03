@@ -1,6 +1,6 @@
 ### About
 
-- [[Why should I use MongoMVCC?]]
+- [[Why should I use MongoMVCC?|Why should I use MongoMVCC]]
 - [[FAQ]]
 
 ### Getting started
