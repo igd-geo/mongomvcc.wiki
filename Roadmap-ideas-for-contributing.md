@@ -1,6 +1,15 @@
 # Roadmap/Ideas for Contributing
 
-MongoMVCC already works quite well, but there's still a lot of room for improvement. Here are some things we might implement in the future. Please consider these points also as ideas for contributing to the project. If you would like to implement one or more features yourself, don't hesitate and fork our project. Any help is welcome!
+MongoMVCC already works quite well, but there's still a lot of room for improvement. Here are some things we might implement in the future. Please consider these points also as ideas for contributing to the project. If you would like to implement one or more features yourself, don't hesitate and fork our project. *Any help is welcome!*
+
+## Features
+
+* Add methods to find dangling objects
+** Documents not referenced in any commit (left-overs from aborted transactions)
+** Commits that do not belong to a named branch
+* Add possibility to squash several commits into one
+* (Probably: merging two or more branches into one)
+* (Probable: rebasing branches)
 
 ## Optimization
 
