@@ -2,7 +2,7 @@
 
 ## Why MongoMVCC instead of XYZ?
 
-If you ask yourself if MongoMVCC is the right tool for you, then please have a look at our [[Why should I use MongoMVCC?]] page which also includes a comparison to other solutions.
+If you ask yourself if MongoMVCC is the right tool for you, then please have a look at our [[Why should I use MongoMVCC?|Why should I use MongoMVCC]] page which also includes a comparison to other solutions.
 
 ## How fast is it?
 
