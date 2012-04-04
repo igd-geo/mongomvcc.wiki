@@ -97,4 +97,12 @@ while (!cids.isEmpty()) {
 
 ## Index
 
+The index aggregates all commits up to the commit currently checked out. It references objects which are visible in this commit.
+
+![Index](images/index.png)
+
+Documents which have already been deleted, replaced by newer versions or which have not been added in this commit or any of its parents yet (but rather in a subsequent commit) are not referenced. MongoMVCC uses the index to filter out all documents that do not belong to the version currently checked out.
+
+The index is also used to store information about dirty documents. Documents become dirty if they have been added or changed since the last commit. As soon as you call the `commit()` method on the branch, dirty documents will be consolidated into a commit.
+
 ## Large Collection
