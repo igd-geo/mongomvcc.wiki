@@ -49,6 +49,52 @@ db.createBranch("new-branch2", newHead);
 
 ## Tree/History
 
+All commits and all branches in the database are part of the so-called Tree. The tree has a root commit which is already there when you create the MVCC database.
+
+![Tree](images/tree.png)
+
+You can browse the tree using a history object which you can obtain from the database. The history contains information about the parents and the children of each commit.
+
+```java
+VHistory history = db.getHistory();
+long cid = ...
+while (cid != 0) {
+  // do something with the commit
+  ...
+  // get the commit's parent (may be
+  // 0 if the commit is the root commit)
+  cid = history.getParent(cid);
+}
+```
+
+```java
+public void processRecursively(long cid) {
+  // do something with the commit
+  ...
+  // process the commit's children
+  long[] children = history.getChildren(cid);
+  for (long c : children) {
+    processRecursively(c);
+  }
+}
+```
+
+Processing children recursively may lead to a StackOverflowError if there are a lot of commits. You may want to process them iteratively.
+
+```java
+Queue<Long> cids = new LinkedList<Long>();
+cids.add(firstCid);
+while (!cids.isEmpty()) {
+  long cid = cids.poll();
+  // do something with the commit
+  ...
+  // process the commit's children
+  for (long c : history.getChildren(cid)) {
+    cids.add(c);
+  }
+}
+```
+
 ## Index
 
 ## Large Collection
