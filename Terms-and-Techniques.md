@@ -20,9 +20,32 @@ You may add as many documents to the database as you like, but they are not visi
 
 Each commit has a special identifier, the so-called *CID*. The CID can be used to uniquely identify the commit in the current branch or in the database's history. CIDs are assigned in a strictly ascending order.
 
-## Tree
-
 ## Branch
+
+A branch is a number of subsequent commits. You can obtain existing branches from the database object. There's always a `master` branch:
+
+```java
+VDatabase db = ...
+VBranch master = db.checkout(VConstants.MASTER);
+```
+
+You can also create new branches. Therefore you have to provide a unique name and the CID of a commit that should be used as the branch's head--i.e the newest commit in the branch.
+
+```java
+long cid = master.commit();
+VBranch newBranch = db.createBranch("new-branch", cid);
+```
+
+It is possible to checkout unnamed branches as well by specifying a certain commit that should be used as the branch's root. In this case you can make commits and later create a named branch:
+
+```java
+VBranch unnamed = master.checkout(cid);
+unnamed.commit();
+long newHead = unnamed.commit();
+db.createBranch("new-branch2", newHead);
+```
+
+## Tree/History
 
 ## Index
 
