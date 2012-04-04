@@ -5,8 +5,8 @@ MongoMVCC already works quite well, but there's still a lot of room for improvem
 ## Features
 
 * Add methods to find dangling objects
-** Documents not referenced in any commit (left-overs from aborted transactions)
-** Commits that do not belong to a named branch
+  * Documents not referenced in any commit (left-overs from aborted transactions)
+  * Commits that do not belong to a named branch
 * Add possibility to squash several commits into one
 * (Probably: merging two or more branches into one)
 * (Probable: rebasing branches)
