@@ -1,25 +1,21 @@
-The MongoMVCC build process is based on buildr. Please follow the [instructions on the buildr website](http://buildr.apache.org/installing.html) on how to install this tool.
-
-Execute the following command to compile the library and to run the unit tests:
+The MongoMVCC build process is based on [Gradle](http://www.gradle.org/). Just [download the binary distribution](http://www.gradle.org/downloads) and extract it to any location. Add the `bin` subdirectory to your path and execute the following command to compile MongoMVCC and to run all unit tests:
 
 ```bash
-$ buildr compile test
+$ gradle build
 ```
 
-If everything runs successfully, you may create a .jar library:
+The library will be located under the `build/libs` directory. It is also a ready-to-use OSGi bundle.
 
-```bash
-$ buildr clean package
-```
-
-The library will be located under the `target` directory. It is also a ready-to-use OSGi bundle.
+For more information about Gradle and the tasks you may execute, visit the [online documentation](http://www.gradle.org/documentation).
 
 ## Eclipse
 
-buildr includes a task that creates the files required to develop MongoMVCC in Eclipse. Run the following command:
+Gradle includes a task that creates the files required to develop MongoMVCC in Eclipse. Run the following command:
 
 ```bash
-$ buildr eclipse
+$ gradle eclipse
 ```
 
-Then import the project into your workspace. If Eclipse complains about your classpath, make sure the variable `M2_REPO` is set to your local Maven repository. You can change that variable under `Window/Preferences/Java/Build Path/Classpath Variables`.
+Then import the project into your workspace.
+
+Happy coding!
