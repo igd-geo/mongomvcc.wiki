@@ -36,6 +36,8 @@ long cid = master.commit();
 VBranch newBranch = db.createBranch("new-branch", cid);
 ```
 
+![Branch](images/branch.png)
+
 It is possible to checkout unnamed branches as well by specifying a certain commit that should be used as the branch's root. In this case you can make commits and later create a named branch:
 
 ```java
