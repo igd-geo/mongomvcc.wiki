@@ -7,7 +7,11 @@
 
 - [[Installing MongoMVCC]]
 - [[5 Minutes Tutorial]]
+
+### Working with MongoMVCC
+
 - [[Terms and Techniques]]
+- [API documentation (javadoc)](http://igd-geo.github.com/mongomvcc/api/current/
 
 ### Contributing
 

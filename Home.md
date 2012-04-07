@@ -13,7 +13,11 @@ The MVCC implementation in MongoMVCC has mostly been inspired by [Git](http://gi
 
 1. [[Installing MongoMVCC]]
 1. [[5 Minutes Tutorial]]
+
+## Working with MongoMVCC
+
 1. [[Terms and Techniques]]
+2. [API documentation (javadoc)](http://igd-geo.github.com/mongomvcc/api/current/)
 
 ## Contributing
 
