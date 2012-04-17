@@ -7,7 +7,8 @@ The MVCC implementation in MongoMVCC has mostly been inspired by [Git](http://gi
 ## About
 
 1. [[Why should I use MongoMVCC?|Why should I use MongoMVCC]]
-2. [[FAQ]]
+2. [[Papers and Slides]]
+3. [[FAQ]]
 
 ## Getting started
 
