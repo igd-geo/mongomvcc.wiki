@@ -1,7 +1,7 @@
-The MongoMVCC build process is based on [Gradle](http://www.gradle.org/). Just [download the binary distribution](http://www.gradle.org/downloads) and extract it to any location. Add the `bin` subdirectory to your path and execute the following command to compile MongoMVCC and create the library:
+The MongoMVCC build process is based on [Gradle](http://www.gradle.org/). You don't have to install anything but a recent JDK. Execute the following command from the source tree to compile MongoMVCC and create the library:
 
 ```bash
-$ gradle jar
+$ ./gradlew jar
 ```
 
 The library will be located under the `build/libs` directory. It is also a ready-to-use OSGi bundle.
@@ -13,7 +13,7 @@ For more information about Gradle and the tasks you may execute, visit the [onli
 You can run all unit tests using the following command:
 
 ```bash
-$ gradle test
+$ ./gradlew test
 ```
 
 **ATTENTION:** The unit tests need a running MongoDB instance on the same machine. A new database called `mvcctest` will be created and dropped later. **If there already is such a database it will be completely overwritten. Please be absolutely sure about what you are doing before running the unit tests.**
@@ -23,7 +23,7 @@ $ gradle test
 Gradle includes a task that creates the files required to develop MongoMVCC in Eclipse. Run the following command:
 
 ```bash
-$ gradle eclipse
+$ ./gradlew eclipse
 ```
 
 Then import the project into your workspace.
