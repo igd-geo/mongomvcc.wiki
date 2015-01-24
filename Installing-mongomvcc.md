@@ -16,7 +16,7 @@ Add the following to your project's `pom.xml`:
 <dependency>
   <groupId>de.fhg.igd</groupId>
   <artifactId>mongomvcc</artifactId>
-  <version>0.7.0</version>
+  <version>0.7.1</version>
 </dependency>
 ```
 
@@ -25,7 +25,7 @@ Add the following to your project's `pom.xml`:
 Add the following to your build file:
 
 ```groovy
-compile 'de.fhg.igd:mongomvcc:0.7.0'
+compile 'de.fhg.igd:mongomvcc:0.7.1'
 ```
 
 ### Buildr
@@ -33,7 +33,7 @@ compile 'de.fhg.igd:mongomvcc:0.7.0'
 Add the following to your project's `buildfile`:
 
 ```ruby
-compile.with 'de.fhg.igd:mongomvcc:jar:0.7.0'
+compile.with 'de.fhg.igd:mongomvcc:jar:0.7.1'
 ```
 
 ### Sbt
@@ -41,7 +41,7 @@ compile.with 'de.fhg.igd:mongomvcc:jar:0.7.0'
 Add the following to your `build.sbt`:
 
 ```scala
-libraryDependencies += "de.fhg.igd" % "mongomvcc" % "0.7.0"
+libraryDependencies += "de.fhg.igd" % "mongomvcc" % "0.7.1"
 ```
 
 ### Ivy
@@ -49,7 +49,7 @@ libraryDependencies += "de.fhg.igd" % "mongomvcc" % "0.7.0"
 Add the following to your build file:
 
 ```xml
-<dependency org="de.fhg.igd" name="mongomvcc" rev="0.7.0" >
+<dependency org="de.fhg.igd" name="mongomvcc" rev="0.7.1" >
   <artifact name="mongomvcc" type="jar" />
 </dependency>
 ```
